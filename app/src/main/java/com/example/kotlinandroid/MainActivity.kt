@@ -65,7 +65,6 @@ class MainActivity : ComponentActivity() {
 
                     // 打印调试信息
                     RootDetectionDebugger.printCurrentStrategy(rootDetectionManager)
-                    RootDetectionDebugger.printUserChoice(context)
                 }
 
                 KotlinAndroidApp(

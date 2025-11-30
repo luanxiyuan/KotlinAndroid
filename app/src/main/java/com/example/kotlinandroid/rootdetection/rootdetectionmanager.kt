@@ -14,7 +14,7 @@ import kotlinx.coroutines.launch
 /**
  * Root检测管理类
  */
-class RootDetectionManager(
+open class RootDetectionManager(
     private val context: Context,
     private val config: RootDetectionConfig = RootDetectionConfig()
 ) : DefaultLifecycleObserver {
@@ -26,7 +26,6 @@ class RootDetectionManager(
 
     // UI状态
     var showDialog by mutableStateOf(false)
-        private set
 
     // 初始化
     fun initialize(coroutineScope: CoroutineScope) {

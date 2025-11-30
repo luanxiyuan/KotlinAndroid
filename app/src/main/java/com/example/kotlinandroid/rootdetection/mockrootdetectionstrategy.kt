@@ -6,7 +6,7 @@ import android.content.Context
  * 模拟Root检测策略，用于测试
  */
 class MockRootDetectionStrategy(
-    private val mockIsRooted: Boolean = false
+    private val mockIsRooted: Boolean = true
 ) : IRootDetectionStrategy {
 
     override suspend fun isRooted(context: Context): Boolean {

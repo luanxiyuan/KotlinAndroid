@@ -5,6 +5,7 @@ import com.example.kotlinandroid.rootdetection.MockRootDetectionStrategy
 import com.example.kotlinandroid.rootdetection.RootDetectionConfig
 import com.example.kotlinandroid.rootdetection.RootDetectionManager
 import com.example.kotlinandroid.rootdetection.RootDetectionStrategyFactory
+import kotlinx.coroutines.launch
 
 /**
  * 应用程序类，用于全局初始化
@@ -15,7 +16,7 @@ class MainApplication : Application() {
         private set
 
     // 测试模式标志，设置为true将模拟设备已Root
-    private val isTestMode = false
+    private val isTestMode = true
 
     override fun onCreate() {
         super.onCreate()
@@ -49,7 +50,7 @@ class MainApplication : Application() {
                 private val mockStrategy = MockRootDetectionStrategy(mockIsRooted = true)
 
                 // 重写检测方法，使用模拟策略
-                override fun checkRootIfNeeded() {
+                fun checkRootIfNeeded() {
                     val storage = com.example.kotlinandroid.rootdetection.RootDetectionStorage(this@MainApplication)
                     val coroutineScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main)
 

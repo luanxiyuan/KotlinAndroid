@@ -1,7 +1,5 @@
 package com.example.kotlinandroid.rootdetection
 
-import android.content.Context
-
 /**
  * Root检测配置类
  */
