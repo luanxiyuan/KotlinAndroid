@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.example.kotlinandroid.rootdetection.RootDetectionConfig
 import com.example.kotlinandroid.rootdetection.RootDetectionDialog
+import com.example.kotlinandroid.rootdetection.RootDetectionDebugger
 import com.example.kotlinandroid.rootdetection.RootDetectionManager
 import com.example.kotlinandroid.ui.theme.KotlinAndroidTheme
 import kotlinx.coroutines.CoroutineScope
@@ -61,6 +62,10 @@ class MainActivity : ComponentActivity() {
                 LaunchedEffect(Unit) {
                     rootDetectionManager.initialize(coroutineScope)
                     lifecycleOwner.lifecycle.addObserver(rootDetectionManager)
+
+                    // 打印调试信息
+                    RootDetectionDebugger.printCurrentStrategy(rootDetectionManager)
+                    RootDetectionDebugger.printUserChoice(context)
                 }
 
                 KotlinAndroidApp(
